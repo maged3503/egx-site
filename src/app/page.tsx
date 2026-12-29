@@ -13,7 +13,6 @@ export default async function Home() {
   const down = stocks.filter((s) => s.change < 0).length;
   const flat = stocks.length - up - down;
   const features = [
-    ["🖥️", "منصة التداول", "شاشة لحظية: رسم بياني ومؤشرات وقائمة أسهم", "/terminal"],
     ["🧠", "تحليل فني آلي", "اتجاه وزخم ودعم ومقاومة لكل سهم", "/stocks"],
     ["🎯", "إشارات وأهداف", "أسهم مرشحة مع ثلاثة أهداف ووقف خسارة", "/signals"],
     ["💼", "محفظة ذكية", "تابع ربحك وخسارتك ورأي تحليلي لكل سهم", "/portfolio"],

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [["/", "السوق"], ["/terminal", "🖥️ المنصة"], ["/stocks", "الأسهم"], ["/signals", "الإشارات"], ["/portfolio", "محفظتي"], ["/alerts", "التنبيهات"], ["/assistant", "المساعد الذكي"], ["/learn", "تعلّم"]];
+const links = [["/", "السوق"], ["/terminal", "المنصة"], ["/stocks", "الأسهم"], ["/signals", "الإشارات"], ["/portfolio", "محفظتي"], ["/alerts", "التنبيهات"], ["/assistant", "المساعد الذكي"], ["/learn", "تعلّم"]];
 
 export default function Nav() {
   const path = usePathname();

@@ -37,30 +37,12 @@ let indexCache: Cache<MarketIndex[]> | null = null;
 const TTL = 60_000;
 
 async function scan(url: string, body: unknown) {
-  const init = {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "user-agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-      origin: "https://www.tradingview.com",
-      referer: "https://www.tradingview.com/",
-    },
-    body: JSON.stringify(body),
-    cache: "no-store" as const,
-  };
-  let last = 0;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(12_000) });
-      if (res.ok) return (await res.json()) as { data: { s: string; d: unknown[] }[] };
-      last = res.status;
-    } catch {
-      last = -1;
-    }
-    if (attempt < 2) await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
-  }
-  throw new Error(`market ${last}`);
+  const res = await fetch(url, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(12_000),
+  });
+  if (!res.ok) throw new Error(`market ${res.status}`);
+  return (await res.json()) as { data: { s: string; d: unknown[] }[] };
 }
 
 export async function getStocks(): Promise<Stock[]> {
